@@ -816,8 +816,16 @@ def coordinate2inx(coordinate, row=8, col=16, im_shape=[300, 600]):
     -------
     inx: int
     Index
+
+    Raises
+    ------
+    ValueError
+    If the coordinate lies outside the image.
     """
-    inx = col * round(coordinate[1] / (im_shape[0] / row)) + round(coordinate[0] / (im_shape[1] / col))
+    x, y = coordinate[0], coordinate[1]
+    if not (0 <= x <= im_shape[1] and 0 <= y <= im_shape[0]):
+        raise ValueError(f"coordinate {coordinate} is outside the image of shape {im_shape}")
+    inx = col * round(y / (im_shape[0] / row)) + round(x / (im_shape[1] / col))
 
     return inx
 

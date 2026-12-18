@@ -100,3 +100,11 @@ def test_detectoutliers_option1_unchanged_for_long_input():
     assert len(mask) == len(data) + 1
     assert not mask[-1]
     assert mask[:-1].all()
+
+
+def test_coordinate2inx_rejects_outside_image():
+    import pytest
+    with pytest.raises(ValueError):
+        cc.coordinate2inx([-1, 0])
+    with pytest.raises(ValueError):
+        cc.coordinate2inx([0, 301])
